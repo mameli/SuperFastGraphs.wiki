@@ -2,7 +2,10 @@
 
 Le funzioni implementate sono:
 
-## function triangleCountingDegree(g::AbstractGraph)
+## sampleDistance(g::AbstractGraph, precision::Int64)
+La funzione prende come argomento un grafo connesso e un numero intero usato per calcolare la grandezza del sample size.
+
+## triangleCountingDegree(g::AbstractGraph)
 La funzione prende come argomento un grafo connesso e conta il numero totale dei triangoli basandosi sul metodo dei gradi (http://theory.stanford.edu/~tim/s14/l/l1.pdf).
 
 Per ogni vertice si controlla  i suoi vicini. Se il grado di altri due nodi è più alto del nodo preso in considerazione si controlla anche se c'è un edge che li collega delegando così il conteggio ai vertici con grado più basso.
