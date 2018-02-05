@@ -11,7 +11,7 @@ In una nota dell'articolo di specifica: "Ties between vertices with equal degree
 
 ### Esempio:
 
-### INSERIRE IMG DEL GRAFO
+![Grafo con due triangoli](https://github.com/mameli/SuperFastGraphs/blob/master/exampleImgs/triangles.png)
 
 Il nodo che conterà il triangolo formato dai vertici (1,2,3), è 2 perché è il nodo con il grado più basso dei tre.
 
