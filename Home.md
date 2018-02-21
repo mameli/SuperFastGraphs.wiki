@@ -4,6 +4,105 @@ Le funzioni implementate sono:
 
 ## sampleDistance(g::AbstractGraph, precision::Int64)
 La funzione prende come argomento un grafo connesso e un numero intero usato per calcolare la grandezza del sample size.
+Per testare la funzione si usa un grafo che rappresenta un'instantanea della struttura di Internet a livello di sistemi autonomi, ricostruita dalle tabelle BGP pubblicate dall'Università di Oregon ([Link](http://www-personal.umich.edu/~mejn/netdata/)). Formato da:
+- Numero nodi 22963
+- Numero archi 48436
+
+Per calcolare la distanza esatta lo [script](http://nbviewer.jupyter.org/github/mameli/GraphMining/blob/master/DistanceNb.ipynb) Julia impiega 10 minuti
+``` Julia
+Distanza precisa
+3.842426273858345
+elapsed time: 599.227492509 seconds
+```
+Il valore della distanza è stato calcolato poi su un campione di 10,  1000 e 10000 nodi del grafo, che equivalgono al valore del logaritmo del numero dei vertici moltiplicato con i valori precision 1,100 e 1000. I nodi del campione sono stati presi in modo casuale, ma comunque senza controllare due volte lo stesso nodo.
+
+Già per 10 nodi si può vedere che la distanza è molto simile a quella esatta.
+C'è un errore dello 0,008% che è molto meglio dell'errore sull'unità che ci si poteva aspettare dato il piccolo valore del campione.
+```Julia
+Distanza approssimata con 10 nodi
+elapsed time: 0.306798446 seconds
+3.809655082309903
+```
+L'errore su 1000 nodi diminuisce e arriva allo 0,004%, ma il tempo di computazione sale a 26 secondi.
+```Julia
+Distanza approssimata con 1000
+elapsed time: 26.268962878 seconds
+3.827348605751196
+```
+Esaminando quasi la metà dei nodi del grafo si arriva al un errore pari allo 0,001% però il tempo di calcolo è di circa 5 minuti.
+
+```Julia
+Distanza approssimata 10000
+elapsed time: 272.883007912 seconds
+3.838361537485526
+```
+
+I campioni molto grandi producono risultati più precisi, ma il tempo impiegato rispetto ai campioni piccoli è molto meno conveniente.
+
+## function iFub(g::AbstractGraph, u::Int64)
+La funzione calcola il diametro del grafo, l'argomento u indica il vertice da cui parte l'algoritmo.
+Utilizzando il diametro di Lightgraphs sul grafo di internet viene restituito questo output:
+```Julia
+elapsed time: 273.147031908 seconds
+Diameter 11
+```
+Il programma impiega quasi 5 minuti per controllare tutti i nodi.
+
+Utilizzando invece l'algoritmo basato sull'analisi delle frange di un visita in ampiezza i risultati sono totalmente diversi. In ogni caso il programma è più veloce dell'algoritmo con ricerca esaustiva, ma la scelta del nodo di partenza nel secondo caso risulta molto importante.
+
+Prendendo come nodo di partenza il nodo più connesso abbiamo il seguente risultato:
+```Julia
+1  8724
+2  9200
+3  14633
+4  16852
+elapsed time: 0.080959525 seconds
+Diameter 11
+```
+I primi numeri indicano i nodi esaminati. In questo caso sono stati controllati solo 4 nodi invece che 22963 e la ricerca del diametro si è conclusa in solo 0.08 secondi.
+
+Prendendo il nodo con meno connessioni invece impiega più tempo:
+```Julia
+1  16852
+2  9200
+3  10994
+4  11227
+5  11291
+6  11527
+.
+.
+.
+216  21901
+217  22007
+218  22099
+219  22511
+220  22583
+221  22730
+222  22788
+223  22797
+elapsed time: 2.65926177 seconds
+Diameter 11
+```
+Il diametro ovviamente rimane invariato, ma il tempo impiegato è di 2.6 secondi e sono stati esaminato 223 nodi.
+
+Cercando la media su un campione di 10 elementi scelti casualmente abbiamo:
+```Julia
+1.6610603
+5.6646657
+1.3717076
+32.109867
+6.2312164
+3.3367977
+1.7527943
+1.8665112
+3.8030324
+1.1471504
+Tempo Massimo    32.109867
+Tempo Minimo 	 1.1471504
+Tempo Medio 	 5.89448
+```
+
+Dati questi risultati sembra che almeno empiricamente la scelta del nodo con più connessioni come nodo di partenza sia quella che restituisce il diametro in meno tempo.
 
 ## triangleCountingDegree(g::AbstractGraph)
 La funzione prende come argomento un grafo connesso e conta il numero totale dei triangoli basandosi sul metodo dei gradi (http://theory.stanford.edu/~tim/s14/l/l1.pdf).
