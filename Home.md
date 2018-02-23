@@ -39,7 +39,7 @@ elapsed time: 272.883007912 seconds
 
 I campioni molto grandi producono risultati più precisi, ma il tempo impiegato rispetto ai campioni piccoli è molto meno conveniente.
 
-## function iFub(g::AbstractGraph, u::Int64)
+## iFub(g::AbstractGraph, u::Int64)
 La funzione calcola il diametro del grafo, l'argomento u indica il vertice da cui parte l'algoritmo.
 Utilizzando il diametro di Lightgraphs sul grafo di internet viene restituito questo output:
 ```Julia
@@ -118,6 +118,28 @@ In una nota dell'articolo di specifica: "Ties between vertices with equal degree
 Il nodo che conterà il triangolo formato dai vertici (1,2,3), è 2 perché è il nodo con il grado più basso dei tre.
 
 Per il triangolo formato da (1,4,5) si deve scegliere un vertice tra 4 e 5 (1 viene subito escluso perché ha grado maggiore). Il vertice 4 e il vertice 5 hanno lo stesso grado e quindi la funzione basa il conteggio sull'ordine numerico e sceglie 4.
+
+## ccSample(g::AbstractGraph, k::Int64, u::Int64)
+La funzione prende come argomento un grafo, un intero che indica la grandezza del campione di vertici e il vertice su cui si vuole calcolare la closeness approssimata.
+
+Per valutare la precisione del risultato la funzione è stata calcolata su un grafo creato con il metodo di Barabasi Albert con 10000 nodi. 
+Calcolando l'errore medio assoluto sui valori della closeness approssimata si ha:
+* 0.01868158577782819 prendendo un campione con 10 elementi
+* 0.005776755979943999 prendendo un campione con 100 elementi
+
+```julia
+Closeness completa
+elapsed time: 79.124125 seconds
+
+Closeness sample = 10
+elapsed time: 22.226807 seconds
+0.01868158577782819
+
+Closeness sample = 100
+elapsed time: 22.041176 seconds
+0.005776755979943999
+```
+La funzione con un campione di 100 elementi riesce a restituire un valore di closeness molto vicino a quello vero e il tempo impiegato è quasi un quarto.
 
 ## topKcc(g::AbstractGraph, k::Int64)
 La funzione prende come argomento un grafo e restituisce i top k vertici secondo la closeness centrality. La funzione si basa su questo metodo https://arxiv.org/abs/1704.01077.
