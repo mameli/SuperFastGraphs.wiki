@@ -118,3 +118,8 @@ In una nota dell'articolo di specifica: "Ties between vertices with equal degree
 Il nodo che conterà il triangolo formato dai vertici (1,2,3), è 2 perché è il nodo con il grado più basso dei tre.
 
 Per il triangolo formato da (1,4,5) si deve scegliere un vertice tra 4 e 5 (1 viene subito escluso perché ha grado maggiore). Il vertice 4 e il vertice 5 hanno lo stesso grado e quindi la funzione basa il conteggio sull'ordine numerico e sceglie 4.
+
+## topKcc(g::AbstractGraph, k::Int64)
+La funzione prende come argomento un grafo e restituisce i top k vertici secondo la closeness centrality. La funzione si basa su questo metodo https://arxiv.org/abs/1704.01077.
+
+L'algoritmo fa uso di una Pruned BFS che, ad ogni livello dell'albero di BFS si calcola un bound, se questo bound superiore è minore del valore passatogli in input allora si interrompe in quanto la CC del nodo da cui è partita non potrà avere closeness maggiore. Questo porta ad un efficienza maggiore, in quanto molte BFS vengono interrotte prima della fine, risparmiando così preziose iterazioni.
