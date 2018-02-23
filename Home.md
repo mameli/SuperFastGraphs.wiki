@@ -123,3 +123,10 @@ Per il triangolo formato da (1,4,5) si deve scegliere un vertice tra 4 e 5 (1 vi
 La funzione prende come argomento un grafo e restituisce i top k vertici secondo la closeness centrality. La funzione si basa su questo metodo https://arxiv.org/abs/1704.01077.
 
 L'algoritmo fa uso di una Pruned BFS che, ad ogni livello dell'albero di BFS si calcola un bound, se questo bound superiore è minore del valore passatogli in input allora si interrompe in quanto la CC del nodo da cui è partita non potrà avere closeness maggiore. Questo porta ad un efficienza maggiore, in quanto molte BFS vengono interrotte prima della fine, risparmiando così preziose iterazioni.
+
+Ad esempio per trovare il nodo con la closeness più alta su un grafo di 10000 nodi e 497500 archi generato con il metodo di Barabasi Albert sono necessari solamente  162 secondi contro i 185 richiesti dal metodo tradizionale.
+```Julia
+{10000, 497500} undirected simple Int64 graph
+elapsed time: 162.781562584 seconds
+elapsed time: 185.208930054 seconds
+```
