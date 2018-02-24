@@ -119,6 +119,13 @@ Il nodo che conterà il triangolo formato dai vertici (1,2,3), è 2 perché è i
 
 Per il triangolo formato da (1,4,5) si deve scegliere un vertice tra 4 e 5 (1 viene subito escluso perché ha grado maggiore). Il vertice 4 e il vertice 5 hanno lo stesso grado e quindi la funzione basa il conteggio sull'ordine numerico e sceglie 4.
 
+### Tempi di esecuzione:
+Per un grafo formato da 22963 nodi e 48436 archi il tempo di esecuzione si dimezza, in quanto per l'algoritmo standard implementato in LightGraphs si raggiungono tempi di circa 0.098 secondi, mentre l'algoritmo implementato nel nostro pacchetto è circa 0.049 secondi.
+```Julia
+elapsed time: 0.098321 seconds
+elapsed time: 0.049203 seconds
+```
+
 ## ccSample(g::AbstractGraph, k::Int64, u::Int64)
 La funzione prende come argomento un grafo, un intero che indica la grandezza del campione di vertici e il vertice su cui si vuole calcolare la closeness approssimata.
 
